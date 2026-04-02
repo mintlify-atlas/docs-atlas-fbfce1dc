@@ -1,0 +1,76 @@
+---
+title: "Favorites"
+description: "Pin your most-used links to the top of the page for quick access."
+---
+
+Favorites let you build a personal collection of frequently used links. When enabled, your favorites appear as a dedicated section at the very top of the links page — above all other categories — so you can reach them without scrolling.
+
+<Note>
+  Favorites are stored locally in your browser using `localStorage`. They are not tied to an account and will not sync across devices or browsers.
+</Note>
+
+## Enabling favorites
+
+Favorites are disabled by default. You need to turn them on once in Settings.
+
+<Steps>
+  <Step title="Open Settings">
+    Click the settings icon in the navigation rail, or navigate directly to `/settings`.
+  </Step>
+  <Step title="Find the Favorites section">
+    Scroll to the **Favorites** section on the settings page.
+  </Step>
+  <Step title="Toggle Enabled">
+    Click the **Enabled** toggle switch. The label updates to "Favorites are enabled!" and the favorites section becomes visible on the links page.
+  </Step>
+</Steps>
+
+## Adding a link to favorites
+
+<Steps>
+  <Step title="Go to the links page">
+    Navigate to the home page where the links directory is displayed.
+  </Step>
+  <Step title="Right-click a link card">
+    Right-click (or long-press on mobile) any link card to open its context menu.
+  </Step>
+  <Step title="Select Add to favorites">
+    Click **Add to favorites**. The link is immediately added to your favorites list and appears at the top of the page.
+  </Step>
+</Steps>
+
+<Tip>
+  Adding a link via right-click automatically enables favorites if they were disabled, so you don't need to go to Settings first.
+</Tip>
+
+## Removing a link from favorites
+
+<Steps>
+  <Step title="Right-click a favorited link">
+    Right-click any link card that is already in your favorites.
+  </Step>
+  <Step title="Select Remove from favorites">
+    Click **Remove from favorites**. The link is removed from the favorites section immediately.
+  </Step>
+</Steps>
+
+## Favorites in the command menu
+
+Your favorited links appear in a dedicated **Favorites** group inside the [command menu](/features/command-menu). Open the menu with **Cmd+K** (Mac) or **Ctrl+K** (Windows/Linux) and scroll to the Favorites group — or type part of the link title to filter directly to it.
+
+## How favorites are stored
+
+Favorites use [Jotai](https://jotai.org) atoms persisted to `localStorage` under two keys:
+
+| Key | What it stores |
+|-----|----------------|
+| `favoritesEnabled` | Whether the favorites feature is enabled (`true` / `false`) |
+| `favorites` | An array of your saved `FavoriteLink` objects |
+
+Each saved link contains the following fields from the full `HuskerLink` type:
+
+```typescript
+type FavoriteLink = Pick<HuskerLink, "id" | "iconSlug" | "title" | "description" | "url">
+```
+
+Because everything lives in `localStorage`, clearing your browser data will remove your favorites. There is no cloud backup.

@@ -1,0 +1,97 @@
+---
+title: "Links directory"
+description: "Browse and search hundreds of curated links for Northeastern students, organized by category."
+---
+
+The Links directory is a categorized collection of useful URLs for Northeastern students — financial aid portals, housing resources, course tools, co-op systems, and more. All links are curated by the community and pulled from Notion.
+
+## Browsing links
+
+Links are grouped into categories. You can scroll through all categories on any device. On desktop, a sidebar displays category names as anchor links so you can jump directly to a section without scrolling.
+
+Each category shows a grid of link cards. Each card displays the link's icon, title, and a short description. Click any card to open the link in a new tab.
+
+## Searching links
+
+A search bar sits at the top of the links page. Start typing to filter results in real time — no page reload required. The search matches against both the link's title and its description.
+
+<Steps>
+  <Step title="Open the links page">
+    Navigate to the root of Husker (`/`). The search bar is at the top of the page.
+  </Step>
+  <Step title="Type a keyword">
+    Enter any word from a link's title or description. Results update instantly as you type.
+  </Step>
+  <Step title="Browse the filtered results">
+    Only categories that contain matching links remain visible. Clear the search bar to return to the full list.
+  </Step>
+</Steps>
+
+<Tip>
+  You can also search links from anywhere on the site using the command menu. Press **Cmd+K** (Mac) or **Ctrl+K** (Windows/Linux) and start typing.
+</Tip>
+
+## Graduate and undergraduate filters
+
+Some links are tagged to indicate which student population they are most relevant to. Each link can carry one or more filter IDs stored in its `filterIds` field:
+
+| Filter ID | Meaning |
+|--------|---------|
+| `graduateOnly` | Primarily relevant to graduate students |
+| `undergraduateOnly` | Primarily relevant to undergraduate students |
+
+Links without a filter ID are relevant to all students. These tags are metadata on each link record in Notion and help contributors understand the intended audience when managing content.
+
+## The `HuskerLink` data model
+
+Every link in the directory is represented as a `HuskerLink` record fetched from a Notion database.
+
+```typescript
+export type HuskerLink = {
+  id: string;
+  iconSlug: IconSlug | string;
+  title: string;
+  categoryIds: string[];
+  description: string;
+  url: string;
+  filterIds: string[];
+};
+```
+
+| Field | Description |
+|-------|-------------|
+| `id` | Unique Notion page ID for the link |
+| `iconSlug` | Icon identifier used to render the link's icon (falls back to `FaFile` if not set) |
+| `title` | Display name of the link |
+| `description` | Short description shown on the link card |
+| `url` | Destination URL |
+| `categoryIds` | One or more category IDs the link belongs to |
+| `filterIds` | Population filters (`graduateOnly`, `undergraduateOnly`); empty means show to everyone |
+
+## Categories
+
+Categories are also fetched from Notion. Only records flagged as **Is Links Category** are included, and they are ordered by the **Links Order** property. Each category has an `id`, a `title`, and a `slug`. The slug is used as the HTML anchor `id` for the category heading, which powers the sidebar jump links on desktop.
+
+## Favorites
+
+You can save links for quick access by adding them to your favorites.
+
+<Steps>
+  <Step title="Right-click a link card">
+    Right-click (or long-press on mobile) any link card to open the context menu.
+  </Step>
+  <Step title="Add to favorites">
+    Select **Add to favorites**. The link moves into the **Favorites** section at the top of the links page.
+  </Step>
+  <Step title="Manage favorites">
+    Go to **Settings** (`/settings`) to disable the favorites feature entirely or remove individual entries.
+  </Step>
+</Steps>
+
+<Note>
+  When favorites are enabled, a **Favorites** section appears at the very top of the links page. If you have no favorites yet, the section prompts you to right-click a link or visit Settings to turn off the feature.
+</Note>
+
+## Content freshness
+
+The links page uses Incremental Static Regeneration (ISR). Content is revalidated every **60 seconds**, so newly added or updated links appear within a minute of being published in Notion — without a full site redeploy.

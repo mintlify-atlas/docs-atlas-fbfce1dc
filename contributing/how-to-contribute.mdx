@@ -1,0 +1,81 @@
+---
+title: "How to contribute"
+description: "Add new links, write wiki articles, and help improve Husker for all Northeastern students."
+---
+
+Husker is community-maintained. Every link, wiki article, and correction you submit helps make it more useful for every Northeastern student. You don't need a GitHub account or any technical knowledge to contribute.
+
+## Ways to contribute
+
+<CardGroup cols={3}>
+  <Card title="Submit links or articles" icon="file-pen" href="https://husker.nu/contribute">
+    Use the in-app form to suggest new links, write wiki content, or flag corrections.
+  </Card>
+  <Card title="Message on Reddit" icon="reddit" href="https://www.reddit.com/user/mapuniverse">
+    Send a message to u/mapuniverse with your suggestion.
+  </Card>
+  <Card title="Join the Discord" icon="discord" href="https://discord.gg/j7WkFct2rY">
+    Chat with other contributors and share ideas in the Husker Discord server.
+  </Card>
+</CardGroup>
+
+## Using the contribution form
+
+The fastest way to contribute is through the in-app form at [husker.nu/contribute](https://husker.nu/contribute). Submissions go through a review process before appearing on the site.
+
+<Steps>
+  <Step title="Open the form">
+    Go to [husker.nu/contribute](https://husker.nu/contribute). The form loads directly on the page — no sign-in required.
+  </Step>
+  <Step title="Enter a page title (optional)">
+    If you're contributing to an existing page, enter its title or URL in the **Page title** field. If you're suggesting a new page, leave it blank.
+  </Step>
+  <Step title="Write your content">
+    Fill in the **Content** field with your contribution. This could be a link and description, wiki text, a correction, or anything else you'd like to add. Content must be at least 15 characters.
+  </Step>
+  <Step title="Add images (optional)">
+    Upload screenshots or supporting images to include with your submission. Images are hosted on ImgBB.
+
+    <Tip>
+      You can drag and drop images directly onto the content area — the border will pulse to confirm the drop zone is active. You can also click **Upload image** to use the file picker.
+    </Tip>
+  </Step>
+  <Step title="Add your credit (optional)">
+    If you'd like to be attributed, enter your Reddit or Discord username, or your website URL in the **Credit** field.
+  </Step>
+  <Step title="Submit">
+    Click **Submit**. You'll see a confirmation message once your contribution is received. The team will review it and add it to the site.
+  </Step>
+</Steps>
+
+## Form schema
+
+The form validates your input using the following schema:
+
+```typescript
+export const contributeFormSchema = z.object({
+  name: z.string().optional(),
+  content: z.string().min(15, "The content is too short! Please add a little more!"),
+  credit: z.string().optional(),
+  images: z.array(z.object({ url: z.string().url() })),
+});
+```
+
+| Field     | Required | Description                                                                 |
+| --------- | -------- | --------------------------------------------------------------------------- |
+| `name`    | No       | Title or URL of the page you're contributing to. Leave blank for new pages. |
+| `content` | Yes      | Your contribution text. Minimum 15 characters.                              |
+| `credit`  | No       | Reddit/Discord username or website for attribution.                         |
+| `images`  | No       | Array of image URLs uploaded to ImgBB.                                      |
+
+## Other ways to contribute
+
+If the in-app form doesn't work for you, you have a few alternatives:
+
+- **Google Form** — Fill out the [contribution form](https://docs.google.com/forms/d/e/1FAIpQLSdQ8vhyic8Z5lxnBw9643UnqPxN2MIfssLYz32OBW_Vhn_X9A/viewform) directly on Google Forms.
+- **Reddit** — Message [u/mapuniverse](https://www.reddit.com/user/mapuniverse) with your suggestion.
+- **Discord** — Join the [Discord server](https://discord.gg/j7WkFct2rY) and share your ideas with the community.
+
+## Stay updated
+
+To get notified when new content is added to Husker, join the [mailing list](http://eepurl.com/imB7zE). You'll receive occasional updates when new resources go live.

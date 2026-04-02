@@ -1,0 +1,58 @@
+{
+  "projectType": "saas",
+  "projectName": "Husker",
+  "projectDescription": "A community-maintained hub of useful resources, links, and wiki articles for Northeastern University students.",
+  "theme": "almond",
+  "primaryColor": "#CC0000",
+  "lightColor": "#FF3333",
+  "darkColor": "#990000",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["introduction", "getting-started"]
+          },
+          {
+            "group": "Features",
+            "pages": ["features/links", "features/wiki", "features/command-menu", "features/favorites", "features/settings"]
+          },
+          {
+            "group": "Contributing",
+            "pages": ["contributing/how-to-contribute", "contributing/development-setup"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Curated links directory organized by category for Northeastern students",
+    "Community wiki with articles on campus life, academics, and resources",
+    "Command menu (Cmd+K) for fast search across all links and wiki articles",
+    "Favorites system for bookmarking frequently used links",
+    "Light/dark theme toggle",
+    "Notion-backed content management via the Notion API",
+    "Contribution form for community-submitted content",
+    "Gym redirect to the Northeastern gym schedule",
+    "Graduate and undergraduate link filtering",
+    "ISR (Incremental Static Regeneration) for fast, fresh content"
+  ],
+  "publicApiSurface": [
+    "GET / — Links directory page",
+    "GET /wiki — Wiki index page",
+    "GET /wiki/[slug] — Individual wiki article page",
+    "GET /gym — Redirect to Northeastern gym schedule",
+    "GET /courses — Courses page (beta)",
+    "GET /contribute — Contribution form page",
+    "GET /settings — User settings page",
+    "getLinks() — Fetch all Husker links from Notion",
+    "getLinkCategories() — Fetch link categories from Notion",
+    "getArticles() — Fetch all wiki articles from Notion",
+    "getArticleBySlug(slug) — Fetch a single wiki article by slug",
+    "getWikiCategories() — Fetch wiki categories from Notion",
+    "useFavorites() — Hook for managing favorited links",
+    "contributeAction(data) — Server action for submitting contributions"
+  ]
+}

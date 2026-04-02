@@ -1,0 +1,82 @@
+---
+title: "Wiki"
+description: "Student-written articles on Northeastern life — co-op, housing, academics, and more."
+---
+
+The Husker Wiki is a collection of student-written articles covering every aspect of life at Northeastern — co-op prep, housing, dining, academics, campus resources, and more. Anyone can contribute a new article or improve an existing one.
+
+## Browsing the wiki
+
+The wiki index (`/wiki`) organizes articles into three sections:
+
+<CardGroup cols={3}>
+  <Card title="Featured" icon="star" href="https://husker.nu/wiki">
+    A hand-picked list of high-value articles shown at the top of the page.
+  </Card>
+  <Card title="Categories" icon="folder" href="https://husker.nu/wiki">
+    Articles grouped by topic. Each category shows the first four articles, with a **View all** toggle to expand the rest.
+  </Card>
+  <Card title="All articles" icon="list" href="https://husker.nu/wiki">
+    Every article sorted alphabetically, with descriptions, at the bottom of the page.
+  </Card>
+</CardGroup>
+
+## Browsing by category
+
+The **Categories** section groups articles by topic. Each group displays up to four articles with descriptions. If a category has more than four articles, a **View all** button reveals the rest inline — no navigation required.
+
+## Reading an article
+
+Click any article title or card to navigate to `/wiki/[slug]`. The article page renders the full Notion page content with a back button to return to the wiki index.
+
+<Note>
+  Some wiki articles are actually links to other sections of Husker (for example, a course-tools article might redirect to the courses feature). When that happens, you are automatically redirected to the right page.
+</Note>
+
+## Contributing an article
+
+Anyone can add a new wiki page. All articles are authored in Notion and published to the site automatically.
+
+<Steps>
+  <Step title="Open the contribution form">
+    Click the **New page** button on the wiki index, or navigate to [husker.nu/contribute](https://husker.nu/contribute).
+  </Step>
+  <Step title="Describe the article you want to add">
+    Enter a page title (the name of the wiki article you'd like to create or add content to) and write your content in the **Content** field. You can attach images as well.
+  </Step>
+  <Step title="Submit and wait for review">
+    Click **Submit**. Your submission is reviewed by the Husker team. Once approved and added to Notion, the article appears on the wiki within 60 seconds.
+  </Step>
+</Steps>
+
+## The `Article` data model
+
+Each wiki article is a record in the Notion wiki database, represented as an `Article` object.
+
+```typescript
+export interface Article {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  categoryIds: string;
+  link?: string;
+  featured: boolean;
+  metadata?: ArticleMetadata;
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `id` | Unique Notion page ID for the article |
+| `slug` | URL-safe identifier used in the route `/wiki/[slug]` |
+| `title` | Display title of the article |
+| `description` | Short summary shown in listings |
+| `categoryIds` | IDs of the categories this article belongs to |
+| `link` | Optional redirect target — when set, visiting the article redirects to this path instead of rendering Notion content |
+| `featured` | When `true`, the article appears in the **Featured** section on the wiki index |
+| `metadata` | Auto-populated creation and last-edited timestamps from Notion |
+
+## Content freshness
+
+The wiki pages use Incremental Static Regeneration (ISR). Both the wiki index and individual article pages revalidate every **60 seconds**, so new and updated articles appear within a minute of being published in Notion.

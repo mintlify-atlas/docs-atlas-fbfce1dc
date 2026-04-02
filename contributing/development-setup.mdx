@@ -1,0 +1,85 @@
+---
+title: "Development setup"
+description: "Run Husker locally to contribute code or test changes."
+---
+
+Husker is a [Next.js 14](https://nextjs.org/) app. This guide walks you through running it locally so you can contribute code, test changes, or explore how it works.
+
+## Prerequisites
+
+- **Node.js** — v18 or later recommended
+- **pnpm** — used as the package manager ([install pnpm](https://pnpm.io/installation))
+
+## Setup
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/ninest/husker
+    cd husker
+    ```
+  </Step>
+  <Step title="Install dependencies">
+    <CodeGroup>
+      ```bash pnpm
+      pnpm install
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Set up environment variables">
+    Create a `.env` file in the project root and add the public development Notion API key:
+
+    ```bash .env
+    NOTION_API_KEY="secret_dKlXkhxUnN6iDDfAzwU0zhZSZZJF6SIG2Ngp6yegt8F"
+    ```
+
+    <Warning>
+      This key is a shared public key intended for local development only. Do not use it in a production deployment or commit it to a public repository. For production, create your own Notion integration and use its key.
+    </Warning>
+  </Step>
+  <Step title="Start the development server">
+    ```bash
+    pnpm dev
+    ```
+  </Step>
+  <Step title="Open the app">
+    Open [http://localhost:3000](http://localhost:3000) in your browser.
+  </Step>
+</Steps>
+
+## Available scripts
+
+These scripts are defined in `package.json`:
+
+| Script       | Command        | Description                          |
+| ------------ | -------------- | ------------------------------------ |
+| `dev`        | `pnpm dev`     | Start the local development server.  |
+| `build`      | `pnpm build`   | Build the app for production.        |
+| `start`      | `pnpm start`   | Run the production build locally.    |
+| `lint`       | `pnpm lint`    | Run the Next.js linter.              |
+
+## How content is managed
+
+Husker uses [Notion](https://notion.so) as its content backend. All links, wiki articles, categories, and course data are stored in Notion databases and fetched at build time via the Notion API.
+
+The database IDs are defined in `modules/notion/constants.ts`:
+
+```typescript
+export const notionConstants = {
+  COURSE_DATABASE_ID: "efa10c1e8f5e432aa0e393b435c68a67",
+  LINKS_DATABASE_ID: "b2389f2e689647208200abc26b44c137",
+  WIKI_DATABASE_ID: "ac7bbf9bc11343ad90fe028fb371b112",
+  CATEGORIES_DATABASE_ID: "fa1f1ea3064040cb80dd18c63a7b6dac",
+};
+```
+
+| Constant                | Content                                     |
+| ----------------------- | ------------------------------------------- |
+| `LINKS_DATABASE_ID`     | Resource links shown throughout the site.   |
+| `WIKI_DATABASE_ID`      | Wiki articles and guides.                   |
+| `CATEGORIES_DATABASE_ID`| Category groupings for links and pages.     |
+| `COURSE_DATABASE_ID`    | Course-specific resources and information.  |
+
+<Note>
+  The public development `NOTION_API_KEY` already has read access to all four databases, so you can browse and test content locally without any additional Notion configuration.
+</Note>
